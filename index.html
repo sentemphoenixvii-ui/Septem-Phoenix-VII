@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Septem Phoenix 🐦‍🔥🔮 VII</title>
+    <style>
+        :root {
+            /* Cores Modo Escuro (Padrão) */
+            --primary-color: #4b0082;
+            --secondary-color: #ffd700;
+            --bg-color: #0f0f0f;
+            --card-bg: #1a1a1a;
+            --text-color: #ffffff;
+            --text-muted: #bbbbbb;
+            --accent-green: #28a745;
+        }
+
+        /* Variáveis Modo Claro */
+        body.light-mode {
+            --bg-color: #f4f4f9;
+            --card-bg: #ffffff;
+            --text-color: #1a1a1a;
+            --text-muted: #555555;
+        }
+
+        * { box-sizing: border-box; transition: background 0.3s, color 0.3s; }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0; padding: 0;
+            display: flex; flex-direction: column; align-items: center;
+            overflow-x: hidden;
+        }
+
+        /* SPLASH SCREEN OTIMIZADA */
+        #splash-screen {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: #000; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; z-index: 10000;
+            transition: opacity 0.8s ease;
+        }
+
+        .splash-logo {
+            width: 75%; max-width: 350px; border-radius: 15px;
+            animation: pulse-mystic 2s infinite ease-in-out;
+        }
+
+        @keyframes pulse-mystic {
+            0%, 100% { transform: scale(0.98); filter: brightness(0.9); }
+            50% { transform: scale(1.02); filter: brightness(1.1) drop-shadow(0 0 15px var(--primary-color)); }
+        }
+
+        /* MODO DIA/NOITE TOGGLE */
+        .theme-switch {
+            position: fixed; top: 20px; right: 20px; z-index: 1000;
+            background: var(--card-bg); border: 1px solid var(--secondary-color);
+            padding: 10px; border-radius: 50%; cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        /* CONTEÚDO PRINCIPAL */
+        #app-content { opacity: 0; width: 100%; display: flex; flex-direction: column; align-items: center; }
+
+        header {
+            width: 100%; padding: 40px 20px; text-align: center;
+            background: linear-gradient(180deg, var(--card-bg) 0%, var(--bg-color) 100%);
+            border-bottom: 2px solid var(--secondary-color);
+        }
+
+        .logo { font-size: 2rem; font-weight: 800; color: var(--secondary-color); letter-spacing: 1px; margin-bottom: 5px; }
+
+        .container { width: 92%; max-width: 650px; padding: 20px 0; position: relative; }
+
+        /* MARCA D'ÁGUA NO PAINEL */
+        .watermark {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 80%; opacity: 0.26; pointer-events: none; z-index: -1;
+        }
+
+        .section-title { 
+            color: var(--secondary-color); border-left: 5px solid var(--primary-color); 
+            padding-left: 15px; margin: 40px 0 20px; font-size: 1.4rem;
+        }
+
+        /* CARDS REVISADOS */
+        .service-card { 
+            background-color: var(--card-bg); border-radius: 16px; padding: 25px; 
+            margin-bottom: 20px; border: 1px solid rgba(255,215,0,0.1);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .service-card h3 { margin: 0 0 10px 0; color: var(--secondary-color); font-size: 1.2rem; }
+        .service-card p { color: var(--text-muted); line-height: 1.6; margin: 0; font-size: 1rem; }
+
+        /* BOTÕES E ACESSIBILIDADE */
+        .btn { 
+            display: block; width: 100%; padding: 18px; margin: 12px 0; 
+            border-radius: 12px; text-align: center; text-decoration: none; 
+            font-weight: 700; font-size: 1rem; border: none; cursor: pointer;
+        }
+
+        .btn-schedule { background-color: var(--primary-color); color: #fff; }
+        .btn-pay { background-color: var(--accent-green); color: #fff; }
+        .btn-email { background-color: #333; color: #fff; border: 1px solid #555; }
+
+        .price-info { 
+            display: block; text-align: center; background: rgba(255,215,0,0.05);
+            padding: 10px; border-radius: 8px; border: 1px dashed var(--secondary-color);
+            color: var(--secondary-color); font-size: 0.9rem; margin-bottom: 15px;
+        }
+
+        footer { padding: 40px 20px; text-align: center; color: var(--text-muted); font-size: 0.85rem; }
+
+    </style>
+</head>
+<body>
+
+<button class="theme-switch" onclick="toggleTheme()" title="Alternar Modo Dia/Noite">🌓</button>
+
+<div id="splash-screen">
+    <img src="https://i.ibb.co/F4Sg8W7/1000000227.png" class="splash-logo" alt="Septem Phoenix Logo">
+    <div style="color: var(--secondary-color); margin-top: 20px; font-weight: bold; letter-spacing: 2px;">BY ANTHÔNNYE CRUZ 7</div>
+</div>
+
+<div id="app-content">
+    <header>
+        <div class="logo">SEPTEM PHOENIX 🐦‍🔥🔮 VII</div>
+        <p style="color: var(--text-muted); margin: 0;">Identidade • Conteúdo • Tecnologia</p>
+    </header>
+
+    <div class="container">
+        <img src="https://i.ibb.co/F4Sg8W7/1000000227.png" class="watermark" alt="">
+
+        <h2 class="section-title">Nossos Serviços</h2>
+        
+        <div class="service-card">
+            <h3>🧵 Estética Ancestral</h3>
+            <p>Especialista Trancista: Eleve sua autoestima com designs que unem tradição e modernidade.</p>
+        </div>
+
+        <div class="service-card">
+            <h3>🎬 Conteúdo Digital</h3>
+            <p>Criação para YouTube e Redes Sociais: Estratégia, roteiro e edição de alto impacto.</p>
+        </div>
+
+        <div class="service-card">
+            <h3>💻 Desenvolvimento de Elite</h3>
+            <p>Arquitetura de Sites e Aplicativos para Smartphones, Tablets e Computadores.</p>
+        </div>
+
+        <h2 class="section-title">Agendamento & Suporte</h2>
+        
+        <div class="service-card">
+            <div class="price-info">Taxa de Reserva: R$ 9,99 (Descontada no valor final)</div>
+
+            <a href="https://wa.me/5598984922771?text=Olá! Gostaria de realizar um agendamento com a Septem Phoenix 🐦‍🔥🔮 VII." class="btn btn-schedule">
+                🗓️ Agendar via WhatsApp
+            </a>
+
+            <a href="https://invoice.infinitepay.io/joo_antnio_gonal/1vYJEwQuat" target="_blank" class="btn btn-pay">
+                💳 Pagar Taxa de Agendamento
+            </a>
+
+            <a href="mailto:sentemphoenixvii@gmail.com" class="btn btn-email">
+                ✉️ Suporte via E-mail
+            </a>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 Septem Phoenix 🐦‍🔥🔮 VII<br>Design by Anthônnye Cruz 7</p>
+    </footer>
+</div>
+
+<script>
+    // Gerenciamento da Splash Screen
+    window.addEventListener('load', () => {
+        setTimeout(() => {
+            const splash = document.getElementById('splash-screen');
+            const content = document.getElementById('app-content');
+            splash.style.opacity = '0';
+            setTimeout(() => {
+                splash.style.display = 'none';
+                content.style.opacity = '1';
+            }, 800);
+        }, 3000);
+    });
+
+    // Função Modo Dia/Noite
+    function toggleTheme() {
+        document.body.classList.toggle('light-mode');
+    }
+</script>
+
+</body>
+</html>
